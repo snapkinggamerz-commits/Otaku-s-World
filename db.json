@@ -1,0 +1,33 @@
+{
+  "products": [
+    {
+      "_id": "local_1",
+      "name": "Cyberpunk Tokyo Oversized Hoodie",
+      "price": 2499,
+      "category": "clothing",
+      "img": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop",
+      "outOfStock": false
+    },
+    {
+      "_id": "local_2",
+      "name": "Neon Awakening Attack on Titan Figure",
+      "price": 5999,
+      "category": "figures",
+      "img": "https://images.unsplash.com/photo-1608889174639-414d9fde9b17?q=80&w=600&auto=format&fit=crop",
+      "outOfStock": false
+    },
+    {
+      "_id": "local_3",
+      "name": "Demon Slayer Complete Manga Set (Vol 1-23)",
+      "price": 8499,
+      "category": "manga",
+      "img": "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=600&auto=format&fit=crop",
+      "outOfStock": false
+    }
+  ],
+  "orders": [],
+  "offers": {
+    "FIRSTBUY10": 10,
+    "KKI500": 25
+  }
+}
