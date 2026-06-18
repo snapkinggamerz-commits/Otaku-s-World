@@ -3,114 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otaku's World | Premium Anime Merchandise</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>Otaku's World - Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #121212; color: white; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: #1e1e1e; padding: 20px; border-radius: 10px; }
+        h1 { color: #ff0055; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .card { background: #2a2a2a; padding: 15px; border-radius: 8px; }
+        button { background: #ff0055; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+    </style>
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">Otaku's<span>World</span></div>
-            <ul class="nav-links">
-                <li><a href="#shop" class="nav-item">Shop Catalog</a></li>
-                <li><button class="admin-toggle-btn" id="adminPortalBtn">⚡ Admin Panel</button></li>
-            </ul>
-            <div class="nav-actions">
-                <button class="cart-icon-btn" id="cartToggleBtn">🛒 Cart (<span id="cart-count">0</span>)</button>
+    <div class="container">
+        <h1>Otaku's World - Admin Dashboard</h1>
+        <p>Welcome, Admin! Aap yahan se products manage kar sakte hain.</p>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Manage Products</h3>
+                <p>Naye items add karein ya purane edit karein.</p>
+                <button onclick="alert('Product management feature coming soon!')">Open Manager</button>
             </div>
-        </nav>
-    </header>
-
-    <div class="admin-panel" id="adminPanel">
-        <div class="admin-header">
-            <h2>⚙️ Command Center (Admin Mode)</h2>
-            <button class="close-admin" id="closeAdminBtn">&times;</button>
+            <div class="card">
+                <h3>View Orders</h3>
+                <p>Check karein ki kaunse orders aaye hain.</p>
+                <button onclick="alert('Order list feature coming soon!')">View Orders</button>
+            </div>
         </div>
         
-        <div class="admin-grid">
-            <div class="admin-box">
-                <h3>Launch New Merchandise</h3>
-                <form id="addItemForm">
-                    <input type="text" id="prodName" placeholder="Product Name" required>
-                    <input type="number" id="prodPrice" placeholder="Price (₹)" required>
-                    <select id="prodCategory">
-                        <option value="clothing">Streetwear</option>
-                        <option value="figures">Action Figures</option>
-                        <option value="manga">Manga Sets</option>
-                    </select>
-                    <input type="text" id="prodImg" placeholder="Image URL (Direct link)" required>
-                    <button type="submit" class="admin-action-btn">List Item Live</button>
-                </form>
-            </div>
-
-            <div class="admin-box">
-                <h3>Campaign & Offer Manager</h3>
-                <form id="addOfferForm">
-                    <input type="text" id="couponCode" placeholder="Promo Code (e.g., FIRSTBUY)" required>
-                    <input type="number" id="couponDiscount" placeholder="Discount Percentage (%)" max="100" required>
-                    <button type="submit" class="admin-action-btn secure-blue">Deploy Promo Offer</button>
-                </form>
-                <div id="activeOffersLog" style="margin-top: 10px; font-size: 0.85rem; color: var(--neon-green);"></div>
-            </div>
-
-            <div class="admin-box">
-                <h3>Inventory Controls</h3>
-                <div id="adminStockControlList" style="display: flex; flex-direction: column; gap: 10px; max-height: 220px; overflow-y: auto;"></div>
-            </div>
-
-            <div class="admin-box full-width">
-                <h3>Incoming Customer Orders</h3>
-                <div class="orders-log" id="ordersLogContainer">
-                    <p style="color: var(--text-secondary);">No active transaction profiles pulled down from storage.</p>
-                </div>
-            </div>
-        </div>
+        <br>
+        <a href="/" style="color: #ff0055; text-decoration: none;">← Back to Home</a>
     </div>
 
-    <section class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1 id="hero-banner-title">UNLEASH YOUR INNER OTAKU</h1>
-            <p>Premium apparel, limited edition collectibles, and official manga releases.</p>
-            <a href="#shop" class="cta-btn">Explore Drop</a>
-        </div>
-    </section>
-
-    <main class="shop-container" id="shop">
-        <aside class="filters">
-            <h3>Filter Realms</h3>
-            <button class="filter-btn active" id="btn-all">All Artifacts</button>
-            <button class="filter-btn" id="btn-clothing">Streetwear</button>
-            <button class="filter-btn" id="btn-figures">Action Figures</button>
-            <button class="filter-btn" id="btn-manga">Manga Sets</button>
-        </aside>
-
-        <section class="grid-container" id="product-grid"></section>
-    </main>
-
-    <div class="cart-sidebar" id="cartSidebar">
-        <div class="cart-header">
-            <h2>Your Inventory</h2>
-            <span class="close-cart" id="closeCartBtn">&times;</span>
-        </div>
-        <div class="cart-items" id="cartItemsContainer"></div>
-        <div class="cart-footer">
-            <div class="promo-box" style="margin-bottom: 10px; display: flex; gap: 5px;">
-                <input type="text" id="promoInput" placeholder="Apply Offer Code" style="flex:1; background:#0a0b0d; border:1px solid var(--glass-border); padding:5px; color:white; border-radius:4px;">
-                <button onclick="applyPromoCode()" style="background:var(--neon-green); color:black; border:none; padding:5px 10px; font-weight:700; border-radius:4px; cursor:pointer;">Apply</button>
-            </div>
-            <div class="total-row">
-                <span>Subtotal:</span>
-                <span>₹<span id="cart-total-amount">0</span></span>
-            </div>
-            <button class="checkout-btn" id="checkoutBtn">Secure Checkout</button>
-        </div>
-    </div>
-
-    <script src="modules/cart-engine.js"></script>
-    <script src="script.js"></script>
 </body>
 </html>
